@@ -110,6 +110,15 @@ limitations under the License.
         </v-hover>
         <v-spacer></v-spacer>
 
+        <!-- Activity view -->
+        <v-btn
+          icon
+          class="mr-1"
+          @click="$router.push({ name: 'Activity', params: { sketchId: sketch.id } })"
+        >
+          <v-icon :color="currentRouteName === 'Activity' ? 'primary' : ''" title="Activity">mdi-pulse</v-icon>
+        </v-btn>
+
         <!-- Sharing dialog -->
         <v-dialog v-model="shareDialog" width="500">
           <template v-slot:activator="{ on, attrs }">

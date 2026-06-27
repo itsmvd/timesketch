@@ -627,6 +627,63 @@ class SketchResourceTest(BaseTest):
         self.assertEqual(HTTP_STATUS_CODE_OK, response.status_code)
 
 
+class SketchActivityResourceTest(BaseTest):
+    """Test SketchActivityResource."""
+
+    resource_url = "/api/v1/sketches/1/activity/"
+
+    def test_activity_requires_authentication(self):
+        """Unauthenticated request to the activity feed is rejected."""
+        response = self.client.get(self.resource_url)
+        self.assertNotEqual(response.status_code, HTTP_STATUS_CODE_OK)
+
+    def test_activity_acl(self):
+        """Authenticated request for a sketch without read permission is denied."""
+        self.login()
+        response = self.client.get("/api/v1/sketches/2/activity/")
+        self.assert403(response)
+
+    def test_activity_feed(self):
+        """Authenticated request returns the aggregated activity feed."""
+        self.login()
+        response = self.client.get(self.resource_url)
+        self.assert200(response)
+
+        objects = response.json["objects"]
+        types = [item["type"] for item in objects]
+
+        # The base fixtures seed sketch1 with a comment, a timeline and a named
+        # view (saved search).
+        self.assertIn("comment", types)
+        self.assertIn("timeline_added", types)
+        self.assertIn("saved_search", types)
+
+        # The unnamed view (name == "") is internal bookkeeping and excluded.
+        view_names = [
+            item["view"]["name"] for item in objects if item["type"] == "saved_search"
+        ]
+        self.assertIn("View 1", view_names)
+        self.assertNotIn("", view_names)
+
+        # Every item is attributed and ordered newest first.
+        for item in objects:
+            self.assertIsNotNone(item["created_at"])
+        timestamps = [item["created_at"] for item in objects]
+        self.assertEqual(timestamps, sorted(timestamps, reverse=True))
+
+        self.assertEqual(response.json["meta"]["count"], len(objects))
+
+    def test_activity_username_filter(self):
+        """The feed can be filtered to a single user."""
+        self.login()
+        response = self.client.get(
+            self.resource_url, query_string={"username": "test1"}
+        )
+        self.assert200(response)
+        for item in response.json["objects"]:
+            self.assertEqual(item["user"]["username"], "test1")
+
+
 class ViewListResourceTest(BaseTest):
     """Test ViewListResource."""
 

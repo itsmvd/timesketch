@@ -47,6 +47,9 @@ limitations under the License.
     <div v-show="currentRouteName === 'VisualizationView'">
       <visualization :aggregation-id="aggregationId"></visualization>
     </div>
+    <div v-show="currentRouteName === 'Activity'">
+      <activity :sketch-id="sketchId"></activity>
+    </div>
   </div>
 </template>
 
@@ -58,6 +61,7 @@ import Graph from './Graph.vue'
 import Story from './Story.vue'
 import Analyze from './Analyze.vue'
 import Visualization from './Visualization.vue'
+import Activity from './Activity.vue'
 export default {
   props: [
     'sketchId', 
@@ -74,6 +78,7 @@ export default {
     Story,
     Analyze,
     Visualization,
+    Activity,
   },
   computed: {
     currentRouteName() {

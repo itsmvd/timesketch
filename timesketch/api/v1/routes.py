@@ -40,6 +40,7 @@ from .resources.event import EventUnTagResource
 from .resources.event import EventAddAttributeResource
 from .resources.event import CountEventsResource
 from .resources.event import MarkEventsWithTimelineIdentifier
+from .resources.activity import SketchActivityResource
 from .resources.sketch import SketchResource
 from .resources.sketch import SketchListResource
 from .resources.archive import SketchArchiveResource
@@ -146,6 +147,7 @@ API_ROUTES = [
     (EventTaggingResource, "/sketches/<int:sketch_id>/event/tagging/"),
     (EventUnTagResource, "/sketches/<int:sketch_id>/event/untag/"),
     (EventAnnotationResource, "/sketches/<int:sketch_id>/event/annotate/"),
+    (SketchActivityResource, "/sketches/<int:sketch_id>/activity/"),
     (EventCreateResource, "/sketches/<int:sketch_id>/event/create/"),
     (
         MarkEventsWithTimelineIdentifier,

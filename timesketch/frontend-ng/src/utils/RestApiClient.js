@@ -79,6 +79,9 @@ export default {
   getSketch(sketchId) {
     return RestApiClient.get('/sketches/' + sketchId + '/')
   },
+  getSketchActivity(sketchId, params = {}) {
+    return RestApiClient.get('/sketches/' + sketchId + '/activity/', { params })
+  },
   createSketch(formData) {
     return RestApiClient.post('/sketches/', formData)
   },

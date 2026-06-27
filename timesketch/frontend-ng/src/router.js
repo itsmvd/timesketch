@@ -107,6 +107,12 @@ const routes = [
         component: Canvas,
         props: true,
       },
+      {
+        path: 'activity',
+        name: 'Activity',
+        component: Canvas,
+        props: true,
+      },
     ],
   },
 ]
